@@ -751,3 +751,246 @@ h2 {
 		width: 100%;
 	}
 }
+
+/* ── Welcome greeting heading ────────────────────────────── */
+.welcome-heading {
+	margin: 6px 0 0;
+	font-size: clamp(26px, 3.5vw, 40px);
+	letter-spacing: -.03em;
+	line-height: 1.15;
+}
+
+/* ── Auth form error message ─────────────────────────────── */
+.auth-error {
+	margin: -8px 0 14px;
+	padding: 9px 12px;
+	border-radius: 6px;
+	color: #c0392b;
+	background: #fdf0ee;
+	font-size: 12px;
+	font-weight: 600;
+	border: 1px solid #f5c6c0;
+}
+
+/* ── Auth card close button (top-right) ──────────────────── */
+.auth-close {
+	float: right;
+	margin: -6px -6px 0 0;
+}
+
+/* ── Logged-in user block in navbar ──────────────────────── */
+.user-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Circle avatar that shows the user's initials */
+.user-avatar {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--green);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+/* Display name next to the avatar */
+.user-name {
+	color: var(--ink);
+	font-size: 13px;
+	font-weight: 700;
+	max-width: 120px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ── Summary card amounts ─────────────────────────────────── */
+.card-amount {
+	margin: 10px 0 4px;
+	font-size: clamp(22px, 3vw, 30px);
+	font-weight: 700;
+	font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+	letter-spacing: -.02em;
+}
+
+.balance-card .card-amount {
+	color: #fff;
+}
+
+.card-note {
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.balance-card .card-note {
+	color: #a8d8b9;
+}
+
+/* ── Entries list section ─────────────────────────────────── */
+.entries-section {
+	margin-top: 20px;
+	padding: 26px 24px 8px;
+}
+
+.entries-count {
+	padding: 4px 10px;
+	border-radius: 20px;
+	background: var(--paper);
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* Shown when there are zero entries */
+.empty-message {
+	padding: 32px 0;
+	color: var(--muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+/* The <ul> list that holds all entries */
+.entries-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Each single entry row */
+.entry-item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+}
+
+.entry-item:last-child {
+	border-bottom: 1px solid var(--line);
+	margin-bottom: 16px;
+}
+
+/* Circle avatar with initials */
+.entry-avatar {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff;
+	flex-shrink: 0;
+}
+
+/* Avatar color variants */
+.avatar-blue   { background: #3b82f6; }
+.avatar-orange { background: var(--orange); }
+.avatar-purple { background: #8b5cf6; }
+.avatar-green  { background: var(--green); }
+.avatar-red    { background: #ef4444; }
+
+/* Name + phone block */
+.entry-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.entry-name {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.entry-phone {
+	font-size: 12px;
+	color: var(--muted);
+	margin-top: 2px;
+}
+
+/* Amount + badge on the right */
+.entry-right {
+	text-align: right;
+	flex-shrink: 0;
+}
+
+/* Green amount = will get */
+.amount-gets {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--green);
+}
+
+/* Orange amount = will give */
+.amount-gives {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--orange);
+}
+
+/* Small badge below the amount */
+.entry-badge {
+	display: inline-block;
+	margin-top: 3px;
+	padding: 2px 8px;
+	border-radius: 20px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.badge-gets {
+	background: var(--green-soft);
+	color: var(--green);
+}
+
+.badge-gives {
+	background: var(--orange-soft);
+	color: var(--orange);
+}
+
+/* Delete (✕) button on each entry */
+.delete-button {
+	width: 28px;
+	height: 28px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #ccc;
+	font-size: 13px;
+	flex-shrink: 0;
+	transition: background .15s, color .15s;
+}
+
+.delete-button:hover {
+	background: #fdf0ee;
+	color: #c0392b;
+}
+
+/* ── Responsive: stack entries nicely on small screens ─────── */
+@media (max-width: 480px) {
+	.entry-item {
+		gap: 10px;
+	}
+	.entry-avatar {
+		width: 34px;
+		height: 34px;
+		font-size: 11px;
+	}
+	.entry-name {
+		font-size: 13px;
+	}
+	.amount-gets,
+	.amount-gives {
+		font-size: 13px;
+	}
+}
