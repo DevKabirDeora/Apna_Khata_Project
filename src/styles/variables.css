@@ -1,0 +1,60 @@
+/* ==========================================================================
+   SMARTKHATA AI / APNA_KHATA DESIGN TOKENS
+   Preserving original theme colors, fonts, and spacing exactly as designed!
+   ========================================================================== */
+
+:root {
+  /* Brand & Core Colors (Original Khatabook-inspired palette) */
+  --ink: #18231f;
+  --muted: #718079;
+  --line: #dce5df;
+  --paper: #f6f8f4;
+  --white: #ffffff;
+  --green: #237a55;
+  --green-dark: #15563c;
+  --green-soft: #e3f1e9;
+  --orange: #c87535;
+  --orange-soft: #fff0df;
+  --red: #c0392b;
+  --red-soft: #fdf0ee;
+
+  /* Avatar Accent Colors */
+  --avatar-blue: #3b82f6;
+  --avatar-orange: #c87535;
+  --avatar-purple: #8b5cf6;
+  --avatar-green: #237a55;
+  --avatar-red: #ef4444;
+
+  /* Shadows */
+  --shadow: 0 12px 28px rgba(42, 73, 57, 0.07);
+  --shadow-sm: 0 2px 5px rgba(42, 73, 57, 0.08);
+  --shadow-lg: 0 25px 60px rgba(20, 40, 30, 0.2);
+
+  /* Typography */
+  --font-heading: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-body: Arial, sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Container width */
+  --container-max: 1120px;
+}
+
+/* Dark mode theme variables (For Parth's theme toggle) */
+[data-theme='dark'] {
+  --ink: #e6ede8;
+  --muted: #9aa8a1;
+  --line: #2b3b33;
+  --paper: #111a16;
+  --white: #1a2621;
+  --green: #34a873;
+  --green-dark: #1f6b4a;
+  --green-soft: #1c3529;
+  --orange: #e08b4a;
+  --orange-soft: #382516;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,41 @@
+/* Footer.css - Dev's component styling */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: auto auto 0;
+  padding: 24px 0 28px;
+  color: #8b9991;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer span:first-child {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--green-dark);
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    width: calc(100% - 40px);
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

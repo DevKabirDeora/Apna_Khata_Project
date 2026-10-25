@@ -1,0 +1,93 @@
+/* CustomerForm.css - Aditya's Add Customer Form */
+.customer-form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.customer-form-layout label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.customer-form-layout input,
+.customer-form-layout select {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--white);
+  outline-color: var(--green);
+  font-size: 14px;
+}
+
+.form-fieldset-wrap {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.form-fieldset-wrap legend {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.form-type-radios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-type-radios .choice {
+  padding: 10px 12px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-type-radios .choice input {
+  width: auto;
+  height: auto;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.form-error-alert {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #f5c6c0;
+}
+
+.form-action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-secondary {
+  padding: 0 16px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}

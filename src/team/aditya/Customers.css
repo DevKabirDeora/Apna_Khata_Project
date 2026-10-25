@@ -1,0 +1,67 @@
+/* Customers.css - Aditya's Customer Management Styling */
+.customers-page {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: 0 auto;
+  padding: 48px 0 36px;
+}
+
+.customer-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.customer-stat-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.customer-stat-card.stat-gets {
+  border-left: 4px solid var(--green);
+}
+
+.customer-stat-card.stat-gives {
+  border-left: 4px solid var(--orange);
+}
+
+.stat-title {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--ink);
+}
+
+.customer-list-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 26px 24px;
+}
+
+.customer-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .customers-page {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+  }
+}

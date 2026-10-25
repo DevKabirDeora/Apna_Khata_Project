@@ -1,0 +1,36 @@
+/* CTASection.css - Dev's Call To Action Banner */
+.cta-banner-wrapper {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: 0 auto 60px;
+  padding: 38px 36px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cta-banner-copy h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.cta-banner-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .cta-banner-wrapper {
+    width: calc(100% - 40px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+  }
+}

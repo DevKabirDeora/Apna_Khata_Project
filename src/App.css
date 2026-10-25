@@ -752,7 +752,6 @@ h2 {
 	}
 }
 
-/* ── Welcome greeting heading ────────────────────────────── */
 .welcome-heading {
 	margin: 6px 0 0;
 	font-size: clamp(26px, 3.5vw, 40px);
@@ -760,7 +759,6 @@ h2 {
 	line-height: 1.15;
 }
 
-/* ── Auth form error message ─────────────────────────────── */
 .auth-error {
 	margin: -8px 0 14px;
 	padding: 9px 12px;
@@ -772,20 +770,17 @@ h2 {
 	border: 1px solid #f5c6c0;
 }
 
-/* ── Auth card close button (top-right) ──────────────────── */
 .auth-close {
 	float: right;
 	margin: -6px -6px 0 0;
 }
 
-/* ── Logged-in user block in navbar ──────────────────────── */
 .user-info {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-/* Circle avatar that shows the user's initials */
 .user-avatar {
 	display: grid;
 	place-items: center;
@@ -799,7 +794,6 @@ h2 {
 	flex-shrink: 0;
 }
 
-/* Display name next to the avatar */
 .user-name {
 	color: var(--ink);
 	font-size: 13px;
@@ -810,7 +804,6 @@ h2 {
 	white-space: nowrap;
 }
 
-/* ── Summary card amounts ─────────────────────────────────── */
 .card-amount {
 	margin: 10px 0 4px;
 	font-size: clamp(22px, 3vw, 30px);
@@ -832,7 +825,6 @@ h2 {
 	color: #a8d8b9;
 }
 
-/* ── Entries list section ─────────────────────────────────── */
 .entries-section {
 	margin-top: 20px;
 	padding: 26px 24px 8px;
@@ -848,7 +840,6 @@ h2 {
 	white-space: nowrap;
 }
 
-/* Shown when there are zero entries */
 .empty-message {
 	padding: 32px 0;
 	color: var(--muted);
@@ -856,14 +847,12 @@ h2 {
 	text-align: center;
 }
 
-/* The <ul> list that holds all entries */
 .entries-list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-/* Each single entry row */
 .entry-item {
 	display: flex;
 	align-items: center;
@@ -877,7 +866,6 @@ h2 {
 	margin-bottom: 16px;
 }
 
-/* Circle avatar with initials */
 .entry-avatar {
 	display: grid;
 	place-items: center;
@@ -890,14 +878,12 @@ h2 {
 	flex-shrink: 0;
 }
 
-/* Avatar color variants */
 .avatar-blue   { background: #3b82f6; }
 .avatar-orange { background: var(--orange); }
 .avatar-purple { background: #8b5cf6; }
 .avatar-green  { background: var(--green); }
 .avatar-red    { background: #ef4444; }
 
-/* Name + phone block */
 .entry-info {
 	flex: 1;
 	min-width: 0;
@@ -918,27 +904,23 @@ h2 {
 	margin-top: 2px;
 }
 
-/* Amount + badge on the right */
 .entry-right {
 	text-align: right;
 	flex-shrink: 0;
 }
 
-/* Green amount = will get */
 .amount-gets {
 	font-size: 15px;
 	font-weight: 700;
 	color: var(--green);
 }
 
-/* Orange amount = will give */
 .amount-gives {
 	font-size: 15px;
 	font-weight: 700;
 	color: var(--orange);
 }
 
-/* Small badge below the amount */
 .entry-badge {
 	display: inline-block;
 	margin-top: 3px;
@@ -958,7 +940,6 @@ h2 {
 	color: var(--orange);
 }
 
-/* Delete (✕) button on each entry */
 .delete-button {
 	width: 28px;
 	height: 28px;
@@ -976,7 +957,6 @@ h2 {
 	color: #c0392b;
 }
 
-/* ── Responsive: stack entries nicely on small screens ─────── */
 @media (max-width: 480px) {
 	.entry-item {
 		gap: 10px;

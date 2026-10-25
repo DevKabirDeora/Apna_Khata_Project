@@ -1,6 +1,6 @@
 import { useState } from 'react'
+import './Auth.css'
 
-// Auth component: handles both Login and Sign up
 function Auth({ onLogin, onClose }) {
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState({ name: '', email: '', password: '' })
@@ -8,9 +8,8 @@ function Auth({ onLogin, onClose }) {
 
   function handleSubmit(event) {
     event.preventDefault()
-    setError('')
+    setError(' ')
 
-    // Simple validation
     if (mode === 'signup' && !form.name.trim()) {
       setError('Please enter your name.')
       return
@@ -24,12 +23,10 @@ function Auth({ onLogin, onClose }) {
       return
     }
 
-    // For login we don't have a name in the form, use the email prefix as fallback
     const displayName = mode === 'signup'
       ? form.name.trim()
       : form.email.split('@')[0]
 
-    // Pass the name up to App
     onLogin(displayName)
   }
 
@@ -53,7 +50,6 @@ function Auth({ onLogin, onClose }) {
 
       <section className="auth-card-wrap">
         <div className="auth-card">
-          {/* Close button */}
           <button
             className="close-button auth-close"
             onClick={onClose}
@@ -69,7 +65,6 @@ function Auth({ onLogin, onClose }) {
             <p>{mode === 'login' ? 'Pick up right where you left off.' : 'Start keeping better records today.'}</p>
           </div>
 
-          {/* Login / Sign up tabs */}
           <div className="auth-tabs" role="tablist">
             <button
               className={mode === 'login' ? 'auth-tab selected' : 'auth-tab'}
@@ -90,7 +85,6 @@ function Auth({ onLogin, onClose }) {
           </div>
 
           <form className="auth-form" onSubmit={handleSubmit}>
-            {/* Name field — only shown during Sign up */}
             {mode === 'signup' && (
               <label>
                 Your name
@@ -126,7 +120,6 @@ function Auth({ onLogin, onClose }) {
               />
             </label>
 
-            {/* Show any validation error */}
             {error && <p className="auth-error">{error}</p>}
 
             {mode === 'login' && (

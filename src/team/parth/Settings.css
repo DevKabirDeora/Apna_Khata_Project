@@ -1,0 +1,60 @@
+/* Settings.css - Parth's Settings Component Styling */
+
+.settings-page {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: 0 auto;
+  padding: 48px 0 36px;
+}
+
+.settings-section-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.setting-meta h4 {
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.setting-meta p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn-toggle-theme {
+  padding: 8px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .settings-page {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+  }
+}

@@ -1,0 +1,58 @@
+/* Reminders.css - Sarthak's Reminders Component */
+
+.reminders-page {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: 0 auto;
+  padding: 48px 0 36px;
+}
+
+.reminder-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.reminder-status {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-overdue {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-upcoming {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.btn-send-reminder {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .reminders-page {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+  }
+  .reminder-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

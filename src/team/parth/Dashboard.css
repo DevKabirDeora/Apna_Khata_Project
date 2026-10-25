@@ -1,0 +1,420 @@
+/* Dashboard.css - Parth's Dashboard Component Styling (Preserving Exact Original UI) */
+
+.dashboard-shell {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: 0 auto;
+  padding: 48px 0 36px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.welcome-heading {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 3.5vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.subheading {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Summary Cards Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  min-height: 164px;
+  padding: 23px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.balance-card {
+  color: #fff;
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.balance-card .card-label {
+  color: #c8dfd2;
+}
+
+.card-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+
+.green-icon {
+  color: var(--green);
+}
+
+.orange-icon {
+  color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.card-amount {
+  margin: 10px 0 4px;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.balance-card .card-amount {
+  color: #fff;
+}
+
+.card-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.balance-card .card-note {
+  color: #a8d8b9;
+}
+
+/* Panel & Form Styles */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.bill-entry-section {
+  padding: 26px 24px 24px;
+  margin-bottom: 24px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+
+.panel-heading h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.panel-heading p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bill-entry-form {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.4fr auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.bill-entry-form > label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bill-entry-form > label input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline-color: var(--green);
+  color: var(--ink);
+  background: var(--white);
+}
+
+.bill-entry-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bill-entry-form legend {
+  width: 100%;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice input {
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 5px 12px rgba(35, 122, 85, 0.18);
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+/* Entries List Section */
+.entries-section {
+  padding: 26px 24px 8px;
+}
+
+.entries-count {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.empty-message {
+  padding: 32px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.entries-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry-item:last-child {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.entry-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatar-blue   { background: var(--avatar-blue); }
+.avatar-orange { background: var(--avatar-orange); }
+.avatar-purple { background: var(--avatar-purple); }
+.avatar-green  { background: var(--avatar-green); }
+.avatar-red    { background: var(--avatar-red); }
+
+.entry-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-phone {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.entry-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.amount-gets {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.amount-gives {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.entry-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-gets {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.badge-gives {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.delete-button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ccc;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.delete-button:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--ink);
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-shell {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+  }
+
+  .welcome-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .bill-entry-section {
+    padding: 20px 16px;
+  }
+
+  .bill-entry-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bill-entry-form fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bill-entry-form .primary-button {
+    width: 100%;
+  }
+}

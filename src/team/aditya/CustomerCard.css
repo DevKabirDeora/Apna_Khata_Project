@@ -1,0 +1,94 @@
+/* CustomerCard.css - Aditya's Customer Card Component */
+.customer-card-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.customer-card-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--green);
+  box-shadow: 0 4px 14px rgba(42, 73, 57, 0.08);
+}
+
+.customer-card-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.customer-card-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-card-phone {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.customer-card-balance {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.customer-card-amount {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+}
+
+.customer-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.btn-icon-subtle {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s;
+}
+
+.btn-icon-subtle:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+@media (max-width: 600px) {
+  .customer-card-item {
+    gap: 12px;
+    padding: 14px 14px;
+  }
+}

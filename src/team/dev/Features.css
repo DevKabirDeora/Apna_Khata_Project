@@ -1,0 +1,58 @@
+/* Features.css - Dev's Landing Page Features Section */
+.features-container {
+  width: min(var(--container-max), calc(100% - 64px));
+  margin: -36px auto 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.features-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.feature-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(42, 73, 57, 0.12);
+}
+
+.feature-badge-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.feature-heading-text {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.feature-body-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+  .features-container {
+    width: calc(100% - 40px);
+    margin-top: 20px;
+  }
+}
