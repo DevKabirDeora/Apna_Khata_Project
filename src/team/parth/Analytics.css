@@ -1,4 +1,3 @@
-/* Analytics.css - Parth's Analytics Component Styling */
 
 .analytics-page {
   width: min(var(--container-max), calc(100% - 64px));
