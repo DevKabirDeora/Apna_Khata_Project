@@ -1,49 +1,51 @@
+import { useSelector } from 'react-redux';
+import PageHeader from '../dev/PageHeader';
+import EmptyState from '../dev/EmptyState';
 import './Reminders.css';
 
-/**
- * Reminders Component (Sarthak's responsibility)
- * Displays overdue credits, upcoming collection reminders, and quick WhatsApp/SMS trigger actions.
- */
 function Reminders() {
-  const reminders = [
-    { id: 1, customer: 'Mohan General Store', amount: 8400, dueDate: '20 Oct 2026', status: 'overdue' },
-    { id: 2, customer: 'Sharma Kirana', amount: 3200, dueDate: '28 Oct 2026', status: 'upcoming' },
-    { id: 3, customer: 'Gupta Traders', amount: 5100, dueDate: '15 Oct 2026', status: 'overdue' }
-  ];
+  const customers = useSelector((state) => state.customers.customersList);
+  const duesList = customers.filter((c) => c.type === 'gets' && Number(c.balance) > 0);
 
   return (
     <div className="reminders-page">
-      <div className="page-header-row">
-        <div>
-          <p className="eyebrow">Payment Reminders</p>
-          <h1 className="welcome-heading">Collection & Due Dates</h1>
-          <p className="subheading">Track customer credit due dates and send timely friendly reminders.</p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Payment Reminders"
+        title="Collection & Due Dates"
+        subtitle="Track outstanding credits and send payment reminders powered by Redux data."
+      />
 
       <div className="panel" style={{ padding: '24px' }}>
-        {reminders.map((r) => (
-          <div key={r.id} className="reminder-card">
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                <strong style={{ fontSize: '15px' }}>{r.customer}</strong>
-                <span className={`reminder-status ${r.status === 'overdue' ? 'status-overdue' : 'status-upcoming'}`}>
-                  {r.status}
-                </span>
+        {duesList.length === 0 ? (
+          <EmptyState
+            icon="🎉"
+            title="All cleared!"
+            message="No overdue credits or pending dues at the moment."
+          />
+        ) : (
+          duesList.map((c, index) => (
+            <div key={c.id} className="reminder-card">
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
+                  <strong style={{ fontSize: '15px' }}>{c.name}</strong>
+                  <span className={`reminder-status ${index % 2 === 0 ? 'status-overdue' : 'status-upcoming'}`}>
+                    {index % 2 === 0 ? 'Overdue' : 'Due Soon'}
+                  </span>
+                </div>
+                <p style={{ color: 'var(--muted)', fontSize: '13px' }}>
+                  Phone: {c.phone} &bull; Outstanding: <span style={{ color: 'var(--green)', fontWeight: 700 }}>₹{Number(c.balance).toLocaleString('en-IN')}</span>
+                </p>
               </div>
-              <p style={{ color: 'var(--muted)', fontSize: '13px' }}>
-                Due Date: {r.dueDate} &bull; Outstanding: <span style={{ color: 'var(--green)', fontWeight: 700 }}>₹{r.amount.toLocaleString('en-IN')}</span>
-              </p>
+              <button
+                className="btn-send-reminder"
+                type="button"
+                onClick={() => alert(`📲 WhatsApp Reminder sent to ${c.name} (${c.phone}) for ₹${c.balance}!`)}
+              >
+                📲 Send Reminder
+              </button>
             </div>
-            <button
-              className="btn-send-reminder"
-              type="button"
-              onClick={() => alert(`Reminder message generated for ${r.customer} for ₹${r.amount}!`)}
-            >
-              📲 Send Reminder
-            </button>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );

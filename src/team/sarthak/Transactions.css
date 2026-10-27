@@ -1,4 +1,3 @@
-/* Transactions.css - Sarthak's Transactions Styling */
 
 .transactions-page {
   width: min(var(--container-max), calc(100% - 64px));
