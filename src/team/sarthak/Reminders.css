@@ -1,4 +1,3 @@
-/* Reminders.css - Sarthak's Reminders Component */
 
 .reminders-page {
   width: min(var(--container-max), calc(100% - 64px));
