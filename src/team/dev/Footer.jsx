@@ -1,9 +1,5 @@
 import './Footer.css';
 
-/**
- * Footer Component (Dev's responsibility)
- * Ye component simple, clean footer dikhata hai project ke niche.
- */
 function Footer() {
   return (
     <footer className="site-footer">

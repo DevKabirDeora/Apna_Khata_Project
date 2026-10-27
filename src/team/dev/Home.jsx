@@ -1,17 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import Features from './Features';
 import CTASection from './CTASection';
 import './Home.css';
 
-/**
- * Home Component (Dev's Landing Page)
- * Uses modular child components: Features and CTASection.
- * Exact original green theme and Khatabook look preserved!
- */
 function Home() {
+  const customersCount = useSelector((state) => state.customers.customersList.length);
+  const transactionsCount = useSelector((state) => state.transactions.transactionsList.length);
+
   return (
     <div className="home-container">
-      {/* Hero Banner Section */}
       <section className="hero-section">
         <div className="hero-content">
           <span className="hero-badge">SmartKhata AI &middot; Digital Bahi-Khata</span>
@@ -19,6 +17,23 @@ function Home() {
           <p className="hero-subtitle">
             A modern, easy-to-use customer ledger & credit management platform designed for smart businesses.
           </p>
+
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '12px',
+            background: 'rgba(255, 255, 255, 0.12)',
+            padding: '8px 18px',
+            borderRadius: 'var(--radius-full)',
+            fontSize: '13px',
+            marginBottom: '28px',
+            border: '1px solid rgba(255, 255, 255, 0.2)'
+          }}>
+            <span>🟢 <strong>{customersCount}</strong> Registered Customers</span>
+            <span>&bull;</span>
+            <span>💳 <strong>{transactionsCount}</strong> Synced Transactions</span>
+          </div>
+
           <div className="hero-actions">
             <Link to="/dashboard" className="btn-hero-primary">
               Open Dashboard ➔
@@ -30,10 +45,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Dev's Child Component: Features Grid */}
       <Features />
-
-      {/* Dev's Child Component: Call To Action Banner */}
       <CTASection />
     </div>
   );

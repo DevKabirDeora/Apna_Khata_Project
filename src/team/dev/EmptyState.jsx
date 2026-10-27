@@ -1,9 +1,5 @@
 import './EmptyState.css';
 
-/**
- * EmptyState Component (Dev's Reusable Component)
- * Jab customer list, transaction list ya search me koi data na ho tab friendly message dikhane ke liye.
- */
 function EmptyState({ icon = '📋', title = 'No records found', message = 'There is nothing here yet.', actionLabel, onAction }) {
   return (
     <div className="empty-state-card">

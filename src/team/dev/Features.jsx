@@ -1,9 +1,5 @@
 import './Features.css';
 
-/**
- * Features Component (Dev's Component)
- * Landing page ke 4 core feature cards render karta hai.
- */
 function Features() {
   const featuresList = [
     {

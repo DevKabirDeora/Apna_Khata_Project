@@ -1,4 +1,3 @@
-/* Features.css - Dev's Landing Page Features Section */
 .features-container {
   width: min(var(--container-max), calc(100% - 64px));
   margin: -36px auto 60px;
