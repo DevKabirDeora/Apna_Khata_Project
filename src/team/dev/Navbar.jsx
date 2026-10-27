@@ -1,19 +1,28 @@
 import { NavLink, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useTheme } from '../../context/ThemeContext';
+import { useBusiness } from '../../context/BusinessContext';
 import './Navbar.css';
 
-/**
- * Navbar Component (Dev's responsibility)
- * Ye component top navigation bar render karta hai.
- * React Router ke NavLink use karta hai jisse active route automatically highlight ho jata hai.
- */
 function Navbar({ onAuthClick, userName, onLogout }) {
-  // Navigation Links based on project requirements
+  const { theme, toggleTheme } = useTheme();
+  const { businessProfile } = useBusiness();
+
+  const customersList = useSelector((state) => state.customers.customersList);
+  const pendingRemindersCount = customersList.filter(
+    (c) => c.type === 'gets' && Number(c.balance) > 0
+  ).length;
+
   const navItems = [
     { path: '/', label: 'Home' },
     { path: '/dashboard', label: 'Dashboard' },
     { path: '/customers', label: 'Customers' },
     { path: '/transactions', label: 'Transactions' },
-    { path: '/reminders', label: 'Reminders' },
+    {
+      path: '/reminders',
+      label: 'Reminders',
+      badge: pendingRemindersCount > 0 ? pendingRemindersCount : null
+    },
     { path: '/analytics', label: 'Analytics' },
     { path: '/settings', label: 'Settings' }
   ];
@@ -31,13 +40,11 @@ function Navbar({ onAuthClick, userName, onLogout }) {
 
   return (
     <header className="topbar">
-      {/* Brand logo & name */}
-      <Link className="brand" to="/">
+      <Link className="brand" to="/" title={`Business: ${businessProfile.name}`}>
         <span className="brand-mark">AK</span>
         <span>SmartKhata AI</span>
       </Link>
 
-      {/* Main navigation links */}
       <nav className="main-nav" aria-label="Main navigation">
         {navItems.map((item) => (
           <NavLink
@@ -47,12 +54,22 @@ function Navbar({ onAuthClick, userName, onLogout }) {
             end={item.path === '/'}
           >
             {item.label}
+            {item.badge && <span className="nav-badge">{item.badge}</span>}
           </NavLink>
         ))}
       </nav>
 
-      {/* User profile / Auth buttons */}
       <div className="profile-block">
+        <button
+          className="auth-nav-link"
+          onClick={toggleTheme}
+          type="button"
+          title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+          style={{ fontSize: '16px', padding: '6px' }}
+        >
+          {theme === 'light' ? '🌙' : '☀️'}
+        </button>
+
         {userName ? (
           <div className="user-info">
             <span className="user-avatar">{getInitials(userName)}</span>

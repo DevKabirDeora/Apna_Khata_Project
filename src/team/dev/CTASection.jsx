@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom';
 import './CTASection.css';
 
-/**
- * CTASection Component (Dev's Component)
- * Landing page ke bottom par high-conversion Call To Action banner.
- */
 function CTASection({ title, description, buttonText = 'Get Started Free', buttonLink = '/dashboard' }) {
   return (
     <section className="cta-banner-wrapper">

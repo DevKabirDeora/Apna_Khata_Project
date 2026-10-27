@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GLOBAL CSS - SMARTKHATA AI
-   Resets, typography, and base element styles.
-   Preserves original UI styling completely.
-   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -60,7 +55,6 @@ a {
   text-decoration: none;
 }
 
-/* Common Layout Shell */
 .app-container {
   min-height: 100vh;
   display: flex;

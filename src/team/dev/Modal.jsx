@@ -1,13 +1,10 @@
 import './Modal.css';
 
-/**
- * Modal Component (Dev's Reusable Component)
- * Kisi bhi popup, add form ya confirmation ke liye reusable modal.
- */
 function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
 
   return (
+
     <div className="modal-overlay-backdrop" onClick={onClose}>
       <div className="modal-dialog-box" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-bar">
@@ -18,7 +15,7 @@ function Modal({ isOpen, onClose, title, children }) {
             type="button"
             aria-label="Close modal"
           >
-            ✕
+            x
           </button>
         </div>
         <div className="modal-body-content">

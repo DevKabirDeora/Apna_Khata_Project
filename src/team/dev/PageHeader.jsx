@@ -1,9 +1,5 @@
 import './PageHeader.css';
 
-/**
- * PageHeader Component (Dev's Reusable Component)
- * Sabhi pages ke top par consistent header, eyebrow aur action button dikhane ke liye.
- */
 function PageHeader({ eyebrow, title, subtitle, actionLabel, onAction }) {
   return (
     <div className="page-header-row">
