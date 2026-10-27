@@ -1,9 +1,5 @@
 import './CustomerSearch.css';
 
-/**
- * CustomerSearch Component (Aditya's Component)
- * Provides real-time search input by name/phone and quick filter pills (All, You Will Get, You Will Give).
- */
 function CustomerSearch({ searchTerm, onSearchChange, activeFilter, onFilterChange, totalCount }) {
   return (
     <div className="customer-search-bar-wrap">

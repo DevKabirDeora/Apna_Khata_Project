@@ -1,9 +1,5 @@
 import './CustomerCard.css';
 
-/**
- * CustomerCard Component (Aditya's Component)
- * Single customer card display with balance, initials avatar and click-to-view-ledger.
- */
 function CustomerCard({ customer, onSelect, onDelete }) {
   const isGets = customer.type === 'gets';
   const colorClass = customer.color || 'blue';
