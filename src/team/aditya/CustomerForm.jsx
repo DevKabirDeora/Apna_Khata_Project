@@ -2,11 +2,6 @@ import { useState } from 'react';
 import Modal from '../dev/Modal';
 import './CustomerForm.css';
 
-/**
- * CustomerForm Component (Aditya's Component)
- * New customer create karne ke liye form modal.
- * Uses Dev's Modal component.
- */
 function CustomerForm({ isOpen, onClose, onAddCustomer }) {
   const [formData, setFormData] = useState({
     name: '',

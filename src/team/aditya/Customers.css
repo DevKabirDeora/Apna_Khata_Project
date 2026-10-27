@@ -1,4 +1,3 @@
-/* Customers.css - Aditya's Customer Management Styling */
 .customers-page {
   width: min(var(--container-max), calc(100% - 64px));
   margin: 0 auto;

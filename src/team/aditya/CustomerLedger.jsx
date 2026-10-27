@@ -1,17 +1,11 @@
 import Modal from '../dev/Modal';
 import './CustomerLedger.css';
 
-/**
- * CustomerLedger Component (Aditya's Component)
- * Kisi specific customer ka poora hisab-kitab, outstanding balance,
- * aur WhatsApp reminder button dikhata hai.
- */
 function CustomerLedger({ customer, isOpen, onClose }) {
   if (!customer) return null;
 
   const isGets = customer.type === 'gets';
 
-  // Demo entries for this customer's ledger
   const mockHistory = [
     { id: 101, date: '25 Oct 2026', desc: 'Opening Balance Entry', credit: isGets ? customer.balance : 0, debit: !isGets ? customer.balance : 0 },
     { id: 102, date: '22 Oct 2026', desc: 'Previous Bill Settlement', credit: 0, debit: 500 }
