@@ -18,6 +18,10 @@ function Auth({ onLogin, onClose }) {
       setError('Please enter your email.')
       return
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError('Please enter a valid email address.')
+      return
+    }
     if (form.password.length < 6) {
       setError('Password must be at least 6 characters.')
       return
@@ -84,7 +88,7 @@ function Auth({ onLogin, onClose }) {
             </button>
           </div>
 
-          <form className="auth-form" onSubmit={handleSubmit}>
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {mode === 'signup' && (
               <label>
                 Your name

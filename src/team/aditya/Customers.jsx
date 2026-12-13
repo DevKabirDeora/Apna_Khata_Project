@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { addCustomer, deleteCustomer } from '../../features/customersSlice';
 
@@ -13,11 +14,16 @@ import './Customers.css';
 function Customers() {
   const customers = useSelector((state) => state.customers.customersList);
   const dispatch = useDispatch();
+  const { customerId } = useParams();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const routeCustomer = customerId
+    ? customers.find((item) => String(item.id) === customerId) || null
+    : null;
+  const ledgerCustomer = selectedCustomer || routeCustomer;
 
   function handleAddCustomer(newCust) {
     dispatch(addCustomer(newCust));
@@ -122,9 +128,9 @@ function Customers() {
       />
 
       <CustomerLedger
-        isOpen={Boolean(selectedCustomer)}
+        isOpen={Boolean(ledgerCustomer)}
         onClose={() => setSelectedCustomer(null)}
-        customer={selectedCustomer}
+        customer={ledgerCustomer}
       />
     </div>
   );

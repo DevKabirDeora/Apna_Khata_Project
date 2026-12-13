@@ -24,6 +24,14 @@ function CustomerForm({ isOpen, onClose, onAddCustomer }) {
       setError('Please enter a valid phone number.');
       return;
     }
+    if (!/^\d{10}$/.test(formData.phone.trim())) {
+      setError('Phone number must contain exactly 10 digits.');
+      return;
+    }
+    if (formData.balance !== '' && Number(formData.balance) < 0) {
+      setError('Opening balance cannot be negative.');
+      return;
+    }
 
     onAddCustomer({
       name: formData.name.trim(),

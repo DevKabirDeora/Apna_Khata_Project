@@ -634,6 +634,14 @@ h2 {
 	width: 100%;
 }
 
+.page-loading {
+	min-height: 400px;
+	display: grid;
+	place-items: center;
+	color: var(--muted);
+	font-weight: 700;
+}
+
 .toast {
 	position: fixed;
 	right: 24px;

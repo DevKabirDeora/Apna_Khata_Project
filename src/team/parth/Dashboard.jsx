@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addTransaction, deleteTransaction } from '../../features/transactionsSlice';
 import { updateCustomerBalance } from '../../features/customersSlice';
@@ -30,10 +30,20 @@ function Dashboard({ userName }) {
 
   const [form, setForm] = useState({ name: '', amount: '', type: 'gets' });
   const [toast, setToast] = useState('');
+  const [formError, setFormError] = useState('');
 
   function addEntry(event) {
     event.preventDefault();
-    if (!form.name.trim() || !form.amount) return;
+    setFormError('');
+
+    if (!form.name.trim()) {
+      setFormError('Please enter a customer name.');
+      return;
+    }
+    if (!form.amount || Number(form.amount) <= 0) {
+      setFormError('Amount must be greater than zero.');
+      return;
+    }
 
     const newEntry = {
       name: form.name.trim(),
@@ -65,9 +75,12 @@ function Dashboard({ userName }) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  const totalGets  = entries.filter((e) => e.type === 'gets').reduce((sum, e) => sum + Number(e.amount), 0);
-  const totalGives = entries.filter((e) => e.type === 'gives').reduce((sum, e) => sum + Number(e.amount), 0);
-  const netBalance = totalGets - totalGives;
+  const totals = useMemo(() => {
+    const totalGets = entries.filter((e) => e.type === 'gets').reduce((sum, e) => sum + Number(e.amount), 0);
+    const totalGives = entries.filter((e) => e.type === 'gives').reduce((sum, e) => sum + Number(e.amount), 0);
+    return { totalGets, totalGives, netBalance: totalGets - totalGives };
+  }, [entries]);
+  const { totalGets, totalGives, netBalance } = totals;
 
   const greeting = getGreeting();
   const displayName = userName || businessProfile.owner || 'Shopkeeper';
@@ -157,6 +170,12 @@ function Dashboard({ userName }) {
               You will give
             </label>
           </fieldset>
+
+          {formError && (
+            <p className="auth-error" role="alert" style={{ alignSelf: 'center', margin: 0 }}>
+              {formError}
+            </p>
+          )}
 
           <button className="primary-button" type="submit">Save Bill</button>
         </form>

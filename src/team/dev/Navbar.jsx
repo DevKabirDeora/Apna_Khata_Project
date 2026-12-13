@@ -42,7 +42,7 @@ function Navbar({ onAuthClick, userName, onLogout }) {
     <header className="topbar">
       <Link className="brand" to="/" title={`Business: ${businessProfile.name}`}>
         <span className="brand-mark">AK</span>
-        <span>SmartKhata AI</span>
+        <span>Apna Khata</span>
       </Link>
 
       <nav className="main-nav" aria-label="Main navigation">

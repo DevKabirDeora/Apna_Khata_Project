@@ -3,7 +3,7 @@ import './Footer.css';
 function Footer() {
   return (
     <footer className="site-footer">
-      <span>SmartKhata AI &middot; Apna Khata</span>
+      <span>Apna Khata &middot; Apna Khata</span>
       <span>Simple records. Better business. Made for CSE FEE-II.</span>
       <div className="footer-links">
         <a href="#privacy">Privacy</a>

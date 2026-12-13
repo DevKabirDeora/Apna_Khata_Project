@@ -57,7 +57,7 @@ function getGreetingEmoji() {
 
 const colors = ['blue', 'orange', 'purple', 'green', 'red']
 
-function Dashboard({ activePage, userName }) {
+function Dashboard({ userName }) {
 
   const [entries, setEntries] = useState(loadEntries)
 

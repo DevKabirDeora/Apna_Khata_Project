@@ -12,7 +12,7 @@ function Home() {
     <div className="home-container">
       <section className="hero-section">
         <div className="hero-content">
-          <span className="hero-badge">SmartKhata AI &middot; Digital Bahi-Khata</span>
+          <span className="hero-badge">Apna Khata &middot; Digital Bahi-Khata</span>
           <h1 className="hero-heading">Keep your khata clear, keep your mind clear.</h1>
           <p className="hero-subtitle">
             A modern, easy-to-use customer ledger & credit management platform designed for smart businesses.
